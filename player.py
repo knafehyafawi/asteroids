@@ -1,5 +1,6 @@
 from circleshape import *
 from constants import *
+from shot import *
 import pygame
 
 class Player(CircleShape):
@@ -36,7 +37,7 @@ class Player(CircleShape):
             self.move(dt_neg) # move down
         
         if keys[pygame.K_SPACE]:
-            shoot()
+            self.shoot()
         
     
     def move(self, dt) -> None:
