@@ -49,7 +49,7 @@ def main():
 
             for shot_pellet in shots:                   # shot_pellet is one shot
                 if shot_pellet.collides_with(obj):
-                    obj.kill()
+                    obj.split()
                     shot_pellet.kill()
                     log_event("asteroid_shot")
 
