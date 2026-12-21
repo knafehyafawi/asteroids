@@ -41,11 +41,16 @@ def main():
         
         updatable.update(dt)
 
-        for obj in asteroids:
+        for obj in asteroids:                           # obj is each individual asteroid
             if player.collides_with(obj):
                 log_event("player_hit")
                 print("Game over!")
                 sys.exit()
+
+            for shot_pellet in shots:                   # shot_pellet is one shot
+                if shot_pellet.collides_with(obj):
+                    log_event("asteroid_shot")
+                    obj.kill()
 
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
