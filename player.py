@@ -38,7 +38,7 @@ class Player(CircleShape):
             self.move(dt_neg) # move down
         
         if keys[pygame.K_SPACE]:
-            shoot_timer -= dt
+            self.shoot_timer -= dt
             self.shoot()
         
     
@@ -49,10 +49,10 @@ class Player(CircleShape):
         self.position += rotated_with_speed_vector
 
     def shoot(self) -> None:
-        if shoot_timer > 0:
+        if self.shoot_timer > 0:
             return
         else:
-            shoot_timer = PLAYER_SHOOT_COOLDOWN_SECONDS
+            self.shoot_timer = PLAYER_SHOOT_COOLDOWN_SECONDS
 
         shot = Shot(self.position.x,self.position.y)
         unit_vector = pygame.Vector2(0,1)
