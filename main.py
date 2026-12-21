@@ -49,8 +49,9 @@ def main():
 
             for shot_pellet in shots:                   # shot_pellet is one shot
                 if shot_pellet.collides_with(obj):
-                    log_event("asteroid_shot")
                     obj.kill()
+                    shot_pellet.kill()
+                    log_event("asteroid_shot")
 
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
